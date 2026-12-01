@@ -199,3 +199,7 @@ button {
 @media (max-width: 860px) {
   .split { grid-template-columns: 1fr; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

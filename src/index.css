@@ -1,12 +1,14 @@
 :root {
   --paper: #f9fbfb;
   --card: #fff;
+  --crema: #f4ede1;
   --ink: #17120f;
   --ink-2: #554c45;
   --ink-3: #857a71;
   --line: rgba(23, 18, 15, 0.12);
   --line-strong: rgba(23, 18, 15, 0.22);
   --sipn-700: #1f6a80;
+  --osu: #c4470f;
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-label: 'Inria Serif', Georgia, serif;
   --font-body: 'Instrument Sans Variable', system-ui, sans-serif;

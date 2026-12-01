@@ -51,3 +51,29 @@ button {
   color: inherit;
   cursor: pointer;
 }
+
+.wrap {
+  width: min(1120px, 100% - clamp(40px, 10vw, 96px));
+  margin-inline: auto;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-variation-settings: 'SOFT' 60;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.display em {
+  font-weight: 400;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+
+.lede {
+  max-width: 34em;
+  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+}

@@ -1,5 +1,11 @@
+import Hero from '../components/Hero'
+
 function HomePage() {
-  return <h1>Bailey Delker</h1>
+  return (
+    <>
+      <Hero />
+    </>
+  )
 }
 
 export default HomePage

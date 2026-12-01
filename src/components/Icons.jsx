@@ -78,6 +78,12 @@ export const ChevronLeft = (p) => (
   </Icon>
 )
 
+export const ChevronDown = (p) => (
+  <Icon {...p}>
+    <path d="m6 9 6 6 6-6" />
+  </Icon>
+)
+
 export const ArrowUpRight = (p) => (
   <Icon {...p}>
     <path d="M7 17 17 7M8 7h9v9" />
@@ -87,6 +93,14 @@ export const ArrowUpRight = (p) => (
 export const ArrowDown = (p) => (
   <Icon {...p}>
     <path d="M12 5v14M6 13l6 6 6-6" />
+  </Icon>
+)
+
+export const CarIcon = (p) => (
+  <Icon {...p}>
+    <path d="M4 16v-3l2-5h12l2 5v3H4Z" />
+    <circle cx="7.5" cy="16.5" r="1.5" />
+    <circle cx="16.5" cy="16.5" r="1.5" />
   </Icon>
 )
 

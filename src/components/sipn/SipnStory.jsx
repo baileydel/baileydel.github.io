@@ -1,6 +1,6 @@
 import { storySteps } from '../../data/sipn'
 import Phone from './Phone'
-import { SeatPop, ShopScreen } from './Screens'
+import { SearchScreen } from './Screens'
 
 function SipnStory() {
   return (
@@ -19,8 +19,8 @@ function SipnStory() {
         <div className="story-stage">
           <div className="story-disc" aria-hidden="true" />
           <div className="story-phone" aria-hidden="true">
-            <Phone overlay={<SeatPop />}>
-              <ShopScreen />
+            <Phone>
+              <SearchScreen />
             </Phone>
           </div>
         </div>

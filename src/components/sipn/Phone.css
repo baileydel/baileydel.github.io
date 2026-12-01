@@ -240,6 +240,11 @@
   font-size: 11.5px;
 }
 
+.search-box.gray {
+  margin-top: 8px;
+  background: #f1f1f1;
+}
+
 .card-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -307,13 +312,15 @@
 
 .shop-desc { font-size: 11px; }
 
-.shop-contact {
+.shop-contact,
+.chips {
   display: flex;
   gap: 5px;
   margin-top: 9px;
 }
 
-.shop-contact span {
+.shop-contact span,
+.chips span {
   padding: 3px 9px;
   border: 1px solid;
   border-radius: 999px;
@@ -358,3 +365,109 @@
   font-size: 10px;
   font-weight: 600;
 }
+
+.search-loc {
+  position: relative;
+  justify-content: center;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.search-loc svg:first-child {
+  position: absolute;
+  left: 0;
+  color: #111;
+}
+
+.search-kind {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 8px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.search-kind span {
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid #c9c9c9;
+  color: #8a8a8a;
+}
+
+.search-kind .on {
+  border-color: #111;
+  color: #111;
+  font-weight: 700;
+}
+
+.chips {
+  margin-right: -14px;
+  overflow: hidden;
+}
+
+.chips span {
+  position: relative;
+  flex: none;
+  isolation: isolate;
+}
+
+.chips .on {
+  border-color: var(--app-blue);
+  color: #fff;
+}
+
+.chips i {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--app-blue);
+}
+
+.today {
+  gap: 8px;
+  padding: 3px 8px 3px 11px;
+  border-radius: 8px;
+  background: var(--app-blue);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.results {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.result {
+  position: relative;
+  height: 96px;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.result > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.result > svg { transform: scaleX(-1); }
+
+.result-body {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  height: 100%;
+  padding: 9px 12px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.3));
+}
+
+.result strong { font-size: 12.5px; }
+.result .seatbar { background: rgba(255, 255, 255, 0.55); }
+.result .seat-high { color: #6ff29b; }
+.result .seat-mid { color: #ffd84a; }
+.result .seat-low { color: #ff7b6e; }

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   BookmarkIcon,
+  CarIcon,
+  ChevronDown,
   ChevronLeft,
   ClockIcon,
   PeopleIcon,
@@ -201,5 +203,88 @@ export function SeatPop() {
       <SeatBar value={state.value} />
       <small>{state.updated}</small>
     </motion.div>
+  )
+}
+
+const chips = ['Close Late', 'Trending', 'Open Now', 'Seating', 'Parking']
+const chipOrder = ['Trending', 'Open Now', 'Seating', 'Close Late']
+const chipResults = {
+  Trending: ['nightowl', 'tidewater', 'papercrane'],
+  'Open Now': ['tidewater', 'fernkettle', 'nightowl'],
+  Seating: ['tidewater', 'slowhour', 'nightowl'],
+  'Close Late': ['nightowl', 'papercrane', 'fernkettle'],
+}
+
+function Result({ cafe }) {
+  return (
+    <motion.div
+      layout
+      className="result"
+      initial={{ opacity: 0, scale: 0.94 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.94 }}
+      transition={spring}
+    >
+      <CafeArt variant={cafe.art} />
+      <div className="result-body">
+        <strong>{cafe.name}</strong>
+        <span className="row">
+          {cafe.city} • <CarIcon size={11} /> {cafe.miles} miles
+        </span>
+        <span className="row">
+          <Stars rating={cafe.rating} size={10} /> {cafe.rating}
+        </span>
+        <span className="row">
+          <b className="green">OPEN</b> {cafe.hours}
+        </span>
+        <SeatLine value={cafe.seats} />
+        <SeatBar value={cafe.seats} delay={0.2} />
+      </div>
+      <span className="save blue">
+        <BookmarkIcon size={12} />
+      </span>
+    </motion.div>
+  )
+}
+
+export function SearchScreen() {
+  const active = chipOrder[useTicker(chipOrder.length, 2600)]
+
+  return (
+    <div className="scr">
+      <div className="row blue search-loc">
+        <ChevronLeft size={18} />
+        Corvallis, OR
+        <ChevronDown size={13} />
+      </div>
+      <div className="row search-box gray">
+        <SearchIcon size={13} /> coffee
+      </div>
+      <div className="search-kind">
+        <span className="on">Shops</span>
+        <span>Users</span>
+      </div>
+      <div className="chips">
+        {chips.map((chip) => (
+          <span key={chip} className={chip === active ? 'on' : ''}>
+            {chip === active && <motion.i layoutId="chip" transition={spring} />}
+            {chip}
+          </span>
+        ))}
+      </div>
+      <div className="scr-h">
+        Popular View
+        <span className="row today">
+          Today <ChevronDown size={12} />
+        </span>
+      </div>
+      <div className="results">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {chipResults[active].map((id) => (
+            <Result key={id} cafe={cafes[id]} />
+          ))}
+        </AnimatePresence>
+      </div>
+    </div>
   )
 }

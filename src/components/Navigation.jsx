@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import './Navigation.css'
 
 const links = [
@@ -8,8 +9,17 @@ const links = [
 ]
 
 function Navigation() {
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <header className="nav">
+    <header className={scrolled ? 'nav is-scrolled' : 'nav'}>
       <div className="wrap nav-bar">
         <a className="nav-brand" href="#top">
           Bailey Delker

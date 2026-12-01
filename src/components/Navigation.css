@@ -6,6 +6,12 @@
   transition: background 0.3s, box-shadow 0.3s;
 }
 
+.nav.is-scrolled {
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
 .nav-bar {
   display: flex;
   align-items: center;
@@ -30,3 +36,7 @@
 }
 
 .nav nav a:hover { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .nav nav a:nth-child(2) { display: none; }
+}

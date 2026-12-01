@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bailey Delker</title>
+  <meta name="description" content="Bailey Delker is a computer science student at Oregon State University who builds web apps, backend services and Minecraft mods.">
+  <meta property="og:title" content="Bailey Delker">
+  <meta property="og:description" content="Computer science student at Oregon State University. Web apps, backend services and Minecraft mods.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://baileydel.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b83400'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23fff'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">Bailey Delker</a>
+      <nav aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#coursework">Coursework</a>
+        <a href="#skills">Skills</a>
+        <a href="https://github.com/baileydel">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <p class="eyebrow">Computer science student · Oregon State University</p>
+      <h1>I build web apps, backend services and Minecraft mods.</h1>
+      <p class="lede">
+        I'm Bailey. Most of what I make starts as a tool I wanted for myself:
+        a planner for my own assignments, a bot to keep a task channel tidy,
+        a mod that makes villagers do real work. The code for all of it is on GitHub.
+      </p>
+      <p class="actions">
+        <a class="button" href="#projects">See my projects</a>
+        <a class="button ghost" href="https://github.com/baileydel">github.com/baileydel</a>
+      </p>
+    </section>
+
+    <section class="wrap" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <div class="grid">
+        <article class="card">
+          <p class="kind">Web app</p>
+          <h3><a href="https://github.com/baileydel/duely">duely</a></h3>
+          <p>
+            An assignment planner for students. Add what's due, pick the day
+            you'll work on each one, and check them off. A React front end
+            talks to a Flask API backed by SQLite.
+          </p>
+          <ul class="tags"><li>React</li><li>Vite</li><li>Python</li><li>Flask</li><li>SQLite</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="kind">Minecraft mod</p>
+          <h3><a href="https://github.com/baileydel/Villagers-1.18.2">Villagers</a></h3>
+          <p>
+            A Forge mod that gives villagers jobs they actually carry out.
+            Farmers till and harvest, lumberjacks cut trees, shepherds shear
+            sheep, and each villager has an inventory and a reputation with
+            the player.
+          </p>
+          <ul class="tags"><li>Java</li><li>Forge 1.18.2</li><li>Mixins</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="kind">Minecraft mod</p>
+          <h3><a href="https://github.com/baileydel/structures-1.18.2">Custom Villages</a></h3>
+          <p>
+            Adds new village structures to world generation and a wand for
+            placing and moving structure pieces in the world, with the pieces
+            previewed on the client and synced over custom network packets.
+          </p>
+          <ul class="tags"><li>Java</li><li>Forge 1.18.2</li><li>World generation</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="kind">Database · two-person project</p>
+          <h3><a href="https://github.com/baileydel/cs340">Bill's PC Storage Network</a></h3>
+          <p>
+            A database for Pokémon trainers to manage their storage boxes and
+            Pokédex entries. Schema, sample data, queries and stored
+            procedures in MySQL, driven from a Python command-line program.
+          </p>
+          <ul class="tags"><li>MySQL</li><li>SQL</li><li>Python</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="kind">Microservice · three-person team</p>
+          <h3><a href="https://github.com/baileydel/Priority-Sorting-Microservice">Priority/Sorting Microservice</a></h3>
+          <p>
+            A small HTTP service that sorts whatever you send it: a list of
+            objects by one of their fields, items by a separate priority
+            value, or a plain list. Built for other teams' programs to call.
+          </p>
+          <ul class="tags"><li>Node.js</li><li>REST</li><li>JSON</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="kind">Discord bot</p>
+          <h3><a href="https://github.com/baileydel/tickettracker-discord">Ticket Tracker</a></h3>
+          <p>
+            Watches a task channel for a checkmark reaction on a thread, then
+            moves the finished thread into a separate channel for completed
+            work so the task list stays short.
+          </p>
+          <ul class="tags"><li>JavaScript</li><li>discord.js</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="kind">Command-line tool</p>
+          <h3><a href="https://github.com/baileydel/MD5-CC">MD5-CC</a></h3>
+          <p>
+            Finds duplicate files in a folder and its subfolders by hashing
+            each one, then packs the duplicates into a zip file. I wrote it
+            to clean up my backups.
+          </p>
+          <ul class="tags"><li>Java</li><li>Hashing</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="kind">Windows desktop app</p>
+          <h3><a href="https://github.com/baileydel/WidgetsApp">WidgetsApp</a></h3>
+          <p>
+            Save websites as shortcut tiles and open each one in its own
+            small window, using an embedded Chromium browser.
+          </p>
+          <ul class="tags"><li>C#</li><li>WinForms</li><li>CefSharp</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="coursework" aria-labelledby="coursework-title">
+      <h2 id="coursework-title">Coursework</h2>
+      <p class="section-note">One repository per class, each with a README that says what every folder is.</p>
+
+      <ul class="rows">
+        <li>
+          <a href="https://github.com/baileydel/cs361">
+            <span class="code">CS361</span>
+            <span class="row-title">Software Engineering I</span>
+            <span class="row-desc">A team project built over sprints, with microservices shared between teammates.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/baileydel/cs340">
+            <span class="code">CS340</span>
+            <span class="row-title">Introduction to Databases</span>
+            <span class="row-desc">SQL from basic queries to stored procedures and triggers, plus a star schema for sales data.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/baileydel/cs290">
+            <span class="code">CS290</span>
+            <span class="row-title">Web Development</span>
+            <span class="row-desc">From plain HTML and CSS through JavaScript, Express, MongoDB and React.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/baileydel/cs271">
+            <span class="code">CS271</span>
+            <span class="row-title">Computer Architecture and Assembly Language</span>
+            <span class="row-desc">x86 assembly programs written in MASM.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/baileydel/PCC">
+            <span class="code">PCC</span>
+            <span class="row-title">Earlier C++ coursework</span>
+            <span class="row-desc">Assignments from CS161A, CS161B, CS162 and CS260.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <dl class="skills">
+        <div>
+          <dt>Languages</dt>
+          <dd>JavaScript, Python, Java, C++, C#, SQL, x86 assembly</dd>
+        </div>
+        <div>
+          <dt>Web</dt>
+          <dd>React, Vite, Node.js, Express, Flask, HTML and CSS</dd>
+        </div>
+        <div>
+          <dt>Data</dt>
+          <dd>MySQL, MariaDB, MongoDB, SQLite</dd>
+        </div>
+        <div>
+          <dt>Other</dt>
+          <dd>Minecraft Forge modding, discord.js, Git</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap bar">
+      <p>Bailey Delker</p>
+      <p><a href="https://github.com/baileydel">GitHub</a> · <a href="https://github.com/baileydel/baileydel.github.io">Source for this site</a></p>
+    </div>
+  </footer>
+</body>
+</html>

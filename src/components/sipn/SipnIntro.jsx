@@ -1,6 +1,7 @@
 import { ArrowUpRight } from '../Icons'
+import CountUp from '../CountUp'
 import Reveal from '../Reveal'
-import { SIPN_SITE_URL } from '../../data/sipn'
+import { SIPN_SITE_URL, stats } from '../../data/sipn'
 import './sipn.css'
 
 function SipnIntro() {
@@ -33,6 +34,17 @@ function SipnIntro() {
               </a>
             </div>
           </Reveal>
+
+          <dl className="sipn-stats">
+            {stats.map((stat, i) => (
+              <Reveal key={stat.label} delay={i * 0.08}>
+                <dt>{stat.label}</dt>
+                <dd className="display">
+                  <CountUp to={stat.value} suffix={stat.suffix} />
+                </dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

@@ -29,3 +29,23 @@
   align-items: start;
   margin-top: clamp(24px, 3vw, 36px);
 }
+
+.sipn-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+}
+
+.sipn-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-block: 12px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.sipn-stats dd {
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  color: var(--sipn-700);
+}

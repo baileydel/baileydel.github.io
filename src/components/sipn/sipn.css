@@ -104,6 +104,26 @@
 
 .story-phone { position: relative; }
 
+.story-dots {
+  position: absolute;
+  right: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.story-dots li {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(31, 106, 128, 0.25);
+  transition: height 0.35s var(--ease);
+}
+
+.story-dots .on {
+  height: 26px;
+  background: var(--sipn-700);
+}
+
 @media (max-height: 760px) {
   .story-stage { --phone-h: 542px; }
   .story-stage .phone { zoom: 0.86; }

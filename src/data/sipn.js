@@ -98,3 +98,50 @@ export const storySteps = [
     note: 'Collections can be shared, and private accounts approve their followers first.',
   },
 ]
+
+export const notes = [
+  {
+    title: 'A shipped build can’t be patched.',
+    body: 'Once a version of the app is on someone’s phone, the API has to keep working for it. An unrecognized value in one response once broke search for every installed build. Since then, new filters and options ship as data the app already knows how to draw, and every payload change is checked against old builds before it goes out.',
+  },
+  {
+    title: 'New shops have to prove themselves.',
+    body: 'Anyone can add a coffee shop. The API looks the name up near the dropped pin, compares the two with accents and punctuation stripped so “Tierra Mía Coffee Co.” still matches, and turns the evidence into a score. Strong matches publish at once and the rest wait for a person.',
+  },
+  {
+    title: 'Deploys check themselves.',
+    body: 'Pushing to the development branch starts a GitHub Actions run that updates the server, reloads it and waits for the health endpoint to answer. If it doesn’t, the run puts the previous version back. Releasing to production stays a manual step.',
+  },
+  {
+    title: 'Photos are screened before they’re stored.',
+    body: 'Review and profile photos pass through Google Cloud Vision’s SafeSearch on the way in. Anything it flags is rejected before it reaches storage, with a rule loose enough that a close-up of a latte doesn’t get caught.',
+  },
+]
+
+export const system = [
+  {
+    name: 'iOS app',
+    stack: ['Swift', 'SwiftUI', 'MapKit'],
+    body: 'Search, map, shop pages, reviews, collections, onboarding and settings, with unit and UI tests.',
+  },
+  {
+    name: 'API',
+    stack: ['Node.js', 'Express', 'MongoDB'],
+    body: 'Three layers: 18 route modules over 30 services over a data layer. Firebase handles sign-in.',
+  },
+  {
+    name: 'Admin dashboard',
+    stack: ['React', 'TypeScript', 'Tailwind'],
+    body: 'Where shops, reviews, the home screen layout, notifications and releases are managed.',
+  },
+  {
+    name: 'Discord bot',
+    stack: ['discord.js'],
+    body: 'Testers file issues with a slash command and it lands in the API. New TestFlight builds get their own thread.',
+  },
+  {
+    name: 'Deploys',
+    stack: ['GitHub Actions', 'AWS EC2'],
+    body: 'Push to deploy, with a health check and an automatic rollback.',
+  },
+]

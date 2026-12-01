@@ -256,3 +256,57 @@
   bottom: 3px;
   color: var(--ink-2);
 }
+
+.hood {
+  background: var(--night);
+  color: #dfeaee;
+}
+
+.hood p { color: #a9bcc4; }
+
+.hood-sub {
+  margin: clamp(32px, 4vw, 48px) 0 20px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.hood-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 0 clamp(28px, 5vw, 64px);
+}
+
+.hood-notes li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-block: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.98rem;
+}
+
+.hood-notes h4 { font-size: 1.45rem; }
+
+.hood-system {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.hood-system > li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: var(--night-2);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.hood-system h4 { font-size: 1rem; }
+
+.hood .tags li {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #c3d3da;
+}

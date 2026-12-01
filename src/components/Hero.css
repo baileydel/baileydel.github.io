@@ -11,6 +11,16 @@
   text-wrap: initial;
 }
 
+.hero-title .word {
+  display: inline-block;
+  margin: -0.06em 0.24em -0.2em 0;
+  padding-block: 0.06em 0.2em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.hero-title .word > span { display: inline-block; }
+
 .hero-visual {
   justify-self: center;
   width: min(100%, 360px);

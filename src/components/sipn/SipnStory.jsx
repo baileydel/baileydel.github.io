@@ -1,5 +1,6 @@
 import { storySteps } from '../../data/sipn'
 import Phone from './Phone'
+import { HomeScreen } from './Screens'
 
 function SipnStory() {
   return (
@@ -18,7 +19,9 @@ function SipnStory() {
         <div className="story-stage">
           <div className="story-disc" aria-hidden="true" />
           <div className="story-phone" aria-hidden="true">
-            <Phone />
+            <Phone lightStatus>
+              <HomeScreen />
+            </Phone>
           </div>
         </div>
       </div>

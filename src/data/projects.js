@@ -64,6 +64,15 @@ export const projects = [
     tags: ['C#', 'WinForms', 'CefSharp'],
     language: 'C#',
   },
+  {
+    repo: 'baileydel.github.io',
+    name: 'Portfolio',
+    kind: 'baileydel.github.io',
+    blurb:
+      'The page you’re looking at. One scrolling page built with React and Vite, with the Sipn walkthrough animated in the browser.',
+    tags: ['React', 'Vite', 'CSS'],
+    language: 'JavaScript',
+  },
 ]
 
 export const languageColors = {

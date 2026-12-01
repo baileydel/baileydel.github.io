@@ -2,6 +2,7 @@ import { ArrowUpRight } from '../Icons'
 import CountUp from '../CountUp'
 import Reveal from '../Reveal'
 import { SIPN_SITE_URL, stats } from '../../data/sipn'
+import AppStoreBadge from './AppStoreBadge'
 import './sipn.css'
 
 function SipnIntro() {
@@ -29,6 +30,7 @@ function SipnIntro() {
               it is built.
             </p>
             <div className="actions">
+              <AppStoreBadge />
               <a className="button ghost" href={SIPN_SITE_URL}>
                 sipnapp.com <ArrowUpRight />
               </a>

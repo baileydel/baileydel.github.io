@@ -1,0 +1,53 @@
+:root {
+  --paper: #f9fbfb;
+  --ink: #17120f;
+  --ink-2: #554c45;
+  --ink-3: #857a71;
+  --line: rgba(23, 18, 15, 0.12);
+  --line-strong: rgba(23, 18, 15, 0.22);
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --nav-h: 60px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+img { height: auto; }
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}

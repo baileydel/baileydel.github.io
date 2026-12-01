@@ -78,6 +78,15 @@ button {
   color: var(--ink-2);
 }
 
+.split {
+  display: grid;
+  grid-template-columns: var(--cols, 1fr 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.split > * { min-width: 0; }
+
 .stack {
   display: grid;
   align-content: start;
@@ -121,4 +130,8 @@ button {
 .button svg {
   width: 16px;
   height: 16px;
+}
+
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
 }

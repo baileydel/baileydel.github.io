@@ -49,3 +49,44 @@
   font-size: clamp(2.4rem, 4.6vw, 3.6rem);
   color: var(--sipn-700);
 }
+
+.story {
+  padding-bottom: clamp(24px, 3vw, 40px);
+  background: var(--wash);
+}
+
+.story-step {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-height: 440px;
+  max-width: 30rem;
+  padding-top: 12px;
+  opacity: 0.28;
+  transition: opacity 0.5s;
+}
+
+.story-step.is-active { opacity: 1; }
+.story-step h3 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+
+.story-body {
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.story-note {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.story-stack {
+  display: grid;
+  gap: clamp(40px, 9vw, 56px);
+  padding-top: 36px;
+}
+
+.story-stack .story-step {
+  min-height: 0;
+  max-width: none;
+  padding-top: 0;
+}

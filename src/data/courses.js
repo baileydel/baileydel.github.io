@@ -1,11 +1,24 @@
 const repo = (name) => `https://github.com/baileydel/${name}`
 
+export const cs290Ladder = [
+  { n: 1, title: 'Browser tools', tech: 'Express, DevTools' },
+  { n: 2, title: 'A static store site', tech: 'HTML, CSS' },
+  { n: 3, title: 'Recursive deepEqual', tech: 'JavaScript, Jest' },
+  { n: 4, title: 'Reducers and classes', tech: 'JavaScript, Jest' },
+  { n: 5, title: 'Tables built from data', tech: 'DOM scripting' },
+  { n: 6, title: 'A REST API for orders', tech: 'Express' },
+  { n: 7, title: 'Users in a database', tech: 'MongoDB, Mongoose' },
+  { n: 8, title: 'A tool shop front end', tech: 'React, Vite, Router' },
+  { n: 9, title: 'A full-stack exercise tracker', tech: 'React, Express, MongoDB' },
+]
+
 export const courses = [
   {
     code: 'CS290',
     title: 'Web Development',
     body: 'Nine assignments that climb from plain HTML to a full-stack app. The last one is an exercise tracker: an Express and MongoDB API with request validation, and a React app for listing, adding, editing and deleting exercises. This site is built the way that course ended, with React and Vite.',
     tags: ['React', 'Express', 'MongoDB', 'Jest'],
+    ladder: true,
   },
   {
     code: 'CS361',

@@ -42,7 +42,42 @@
   gap: 4px;
 }
 
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  margin-block: 10px 6px;
+}
+
+.ladder li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: calc(92px + var(--i) * 9px);
+  padding: 10px 8px;
+  border-radius: 10px 10px 4px 4px;
+  background: color-mix(in srgb, var(--osu) calc(8% + var(--i) * 3%), #fff);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.ladder b { color: var(--osu); }
+
+.ladder small {
+  font-size: 0.68rem;
+  color: var(--ink-2);
+}
+
 @media (max-width: 860px) {
   .course { grid-template-columns: 1fr; }
   .course-code { padding-top: 0; }
+
+  .ladder {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+
+  .ladder li { min-height: 0; }
 }

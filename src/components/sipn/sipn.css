@@ -1,0 +1,31 @@
+.sipn-intro {
+  padding-block: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 40px);
+  background: linear-gradient(var(--paper), var(--wash));
+}
+
+.sipn-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  font: 1.15rem var(--font-label);
+  color: var(--ink-2);
+}
+
+.sipn-brand img {
+  width: 64px;
+  border-radius: 15px;
+  box-shadow: 0 10px 24px -10px rgba(31, 106, 128, 0.7);
+}
+
+.sipn-title {
+  max-width: 17em;
+  font-size: clamp(2.2rem, 5.4vw, 4.3rem);
+}
+
+.sipn-title em { color: var(--sipn-700); }
+
+.sipn-intro .split {
+  align-items: start;
+  margin-top: clamp(24px, 3vw, 36px);
+}

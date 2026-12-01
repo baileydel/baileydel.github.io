@@ -1,9 +1,12 @@
+import useGithubRepos from '../hooks/useGithubRepos'
 import { GITHUB_USER, languageColors, projects } from '../data/projects'
-import { ArrowUpRight } from './Icons'
+import { ArrowUpRight, StarIcon } from './Icons'
 import Reveal from './Reveal'
 import './GithubSection.css'
 
-function RepoCard({ project }) {
+const monthYear = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' })
+
+function RepoCard({ project, live }) {
   const url = `https://github.com/${GITHUB_USER}/${project.repo}`
   return (
     <li className="repo">
@@ -23,6 +26,12 @@ function RepoCard({ project }) {
             <i style={{ background: languageColors[project.language] }} />
             {project.language}
           </span>
+          {live?.stargazers_count > 0 && (
+            <span>
+              <StarIcon size={12} /> {live.stargazers_count}
+            </span>
+          )}
+          {live?.pushed_at && <span>Updated {monthYear.format(new Date(live.pushed_at))}</span>}
         </p>
       </a>
     </li>
@@ -30,6 +39,8 @@ function RepoCard({ project }) {
 }
 
 function GithubSection() {
+  const repos = useGithubRepos(GITHUB_USER)
+
   return (
     <section className="section github" id="github">
       <div className="wrap">
@@ -46,7 +57,7 @@ function GithubSection() {
 
         <ul className="repo-grid">
           {projects.map((project) => (
-            <RepoCard key={project.repo} project={project} />
+            <RepoCard key={project.repo} project={project} live={repos[project.repo]} />
           ))}
         </ul>
       </div>

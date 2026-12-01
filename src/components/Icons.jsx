@@ -17,6 +17,12 @@ function Icon({ children, size = 20, fill = 'none', ...rest }) {
   )
 }
 
+export const StarIcon = (p) => (
+  <Icon fill="currentColor" {...p}>
+    <path d="m12 2.5 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9L12 2.5Z" />
+  </Icon>
+)
+
 export const ArrowUpRight = (p) => (
   <Icon {...p}>
     <path d="M7 17 17 7M8 7h9v9" />

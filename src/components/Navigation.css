@@ -1,0 +1,32 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+}
+
+.nav a { text-decoration: none; }
+
+.nav-brand {
+  font: 1.2rem var(--font-display);
+  white-space: nowrap;
+}
+
+.nav nav {
+  display: flex;
+  gap: clamp(14px, 2.6vw, 30px);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.nav nav a:hover { color: var(--ink); }

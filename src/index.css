@@ -5,6 +5,7 @@
   --ink-3: #857a71;
   --line: rgba(23, 18, 15, 0.12);
   --line-strong: rgba(23, 18, 15, 0.22);
+  --sipn-700: #1f6a80;
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-label: 'Inria Serif', Georgia, serif;
   --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
@@ -53,10 +54,29 @@ button {
   cursor: pointer;
 }
 
+:focus-visible {
+  outline: 2px solid var(--sipn-700);
+  outline-offset: 3px;
+}
+
 .wrap {
   width: min(1120px, 100% - clamp(40px, 10vw, 96px));
   margin-inline: auto;
 }
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  transform: translateY(-200%);
+}
+
+.skip:focus { transform: none; }
 
 .display {
   font-family: var(--font-display);

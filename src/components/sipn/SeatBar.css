@@ -1,0 +1,29 @@
+.seatbar {
+  height: 6px;
+  border-radius: 999px;
+  background: #ececec;
+  overflow: hidden;
+}
+
+.seatbar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.seatbar span {
+  background: var(--seat-low);
+}
+
+.seatbar.is-high span {
+  background: linear-gradient(90deg, var(--seat-high-a), var(--seat-high-b));
+}
+
+.seatbar.is-mid span {
+  background: linear-gradient(90deg, var(--seat-mid-a), var(--seat-mid-b));
+}
+
+.seat-high { color: var(--seat-high-text); }
+.seat-mid { color: var(--seat-mid-text); }
+.seat-low { color: var(--seat-low-text); }
+.seat-none { color: var(--ink-3); }

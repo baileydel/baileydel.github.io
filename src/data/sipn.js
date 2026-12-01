@@ -1,6 +1,64 @@
 export const APP_STORE_URL = 'https://apps.apple.com/us/app/sipn/id6743685990'
 export const SIPN_SITE_URL = 'https://sipnapp.com/'
 
+export const cafes = {
+  tidewater: {
+    id: 'tidewater',
+    name: 'Tidewater Coffee',
+    city: 'Corvallis, OR',
+    rating: 4.8,
+    reviews: 65,
+    hours: '7am - 6pm',
+    seats: 0.85,
+    miles: 0.4,
+    art: 0,
+  },
+  papercrane: {
+    id: 'papercrane',
+    name: 'Paper Crane Café',
+    city: 'Corvallis, OR',
+    rating: 4.6,
+    reviews: 47,
+    hours: '8am - 10pm',
+    seats: 0.12,
+    miles: 0.9,
+    art: 1,
+  },
+  slowhour: {
+    id: 'slowhour',
+    name: 'Slow Hour Espresso',
+    city: 'Albany, OR',
+    rating: 4.5,
+    reviews: 38,
+    hours: '6am - 4pm',
+    seats: 0.78,
+    miles: 11,
+    art: 2,
+  },
+  fernkettle: {
+    id: 'fernkettle',
+    name: 'Fern & Kettle',
+    city: 'Philomath, OR',
+    rating: 4.3,
+    reviews: 29,
+    hours: '8am - 8pm',
+    seats: 0.5,
+    miles: 5.2,
+    art: 3,
+  },
+  nightowl: {
+    id: 'nightowl',
+    name: 'Night Owl Roasters',
+    city: 'Corvallis, OR',
+    rating: 4.7,
+    reviews: 112,
+    hours: '10am - 12am',
+    seats: 0.55,
+    miles: 1.3,
+    art: 4,
+  },
+}
+
 export const stats = [
   { value: 1250, suffix: '+', label: 'commits to the iOS app' },
   { value: 298, label: 'Swift files' },

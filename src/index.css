@@ -10,6 +10,14 @@
   --line-strong: rgba(23, 18, 15, 0.22);
   --sipn-300: #7acade;
   --sipn-700: #1f6a80;
+  --seat-high-a: #4fd1d9;
+  --seat-high-b: #7be35a;
+  --seat-mid-a: #f2a03b;
+  --seat-mid-b: #f6d23e;
+  --seat-low: #e5392b;
+  --seat-high-text: #2f9e55;
+  --seat-mid-text: #b97a06;
+  --seat-low-text: #cf2f22;
   --osu: #c4470f;
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-label: 'Inria Serif', Georgia, serif;

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import {
   BookmarkIcon,
   CarIcon,
+  CheckIcon,
   ChevronDown,
   ChevronLeft,
   ClockIcon,
@@ -373,6 +374,83 @@ export function MapScreen() {
           </div>
         </motion.div>
       </AnimatePresence>
+    </div>
+  )
+}
+
+const swaps = [
+  [1, 2],
+  [0, 1],
+  [2, 3],
+  [1, 2],
+]
+const visited = ['tidewater', 'nightowl', 'slowhour']
+
+export function ListScreen() {
+  const [order, setOrder] = useState(['tidewater', 'nightowl', 'slowhour', 'fernkettle'])
+  const [lifted, setLifted] = useState(null)
+  const tick = useTicker(swaps.length, 2400)
+
+  useEffect(() => {
+    const [a, b] = swaps[tick]
+    let drop
+
+    const lift = setTimeout(() => {
+      setOrder((current) => {
+        const next = [...current]
+        setLifted(next[b])
+        next[a] = current[b]
+        next[b] = current[a]
+        return next
+      })
+      drop = setTimeout(() => setLifted(null), 700)
+    }, 900)
+
+    return () => {
+      clearTimeout(lift)
+      clearTimeout(drop)
+    }
+  }, [tick])
+
+  return (
+    <div className="scr">
+      <motion.div {...rise(0)}>
+        <ChevronLeft size={18} />
+        <h4>Best study spots</h4>
+        <div className="row people">
+          <span className="avatar">M</span>
+          <span className="avatar b">J</span>
+          <small>Ranked · shared with Maya and Jon</small>
+        </div>
+      </motion.div>
+      <div className="ranked">
+        {order.map((id, i) => (
+          <motion.div
+            layout
+            key={id}
+            className={lifted === id ? 'rank lifted' : 'rank'}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0, scale: lifted === id ? 1.04 : 1 }}
+            transition={spring}
+          >
+            <b className="blue">{i + 1}</b>
+            <CafeArt variant={cafes[id].art} />
+            <div>
+              <strong>{cafes[id].name}</strong>
+              <small>{cafes[id].city}</small>
+            </div>
+            {visited.includes(id) && (
+              <span className="row been">
+                <CheckIcon size={9} /> Been here
+              </span>
+            )}
+          </motion.div>
+        ))}
+      </div>
+      <motion.div className="list-actions blue" {...rise(5)}>
+        <span>Add a shop</span>
+        <span>Share</span>
+      </motion.div>
     </div>
   )
 }

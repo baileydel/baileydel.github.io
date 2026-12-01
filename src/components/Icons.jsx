@@ -96,6 +96,12 @@ export const ArrowDown = (p) => (
   </Icon>
 )
 
+export const CheckIcon = (p) => (
+  <Icon {...p}>
+    <path d="M20 6 9 17l-5-5" />
+  </Icon>
+)
+
 export const CarIcon = (p) => (
   <Icon {...p}>
     <path d="M4 16v-3l2-5h12l2 5v3H4Z" />

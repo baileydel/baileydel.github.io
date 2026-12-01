@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useInView } from 'motion/react'
+import useMediaQuery from '../../hooks/useMediaQuery'
 import { storySteps } from '../../data/sipn'
 import Phone from './Phone'
 import { HomeScreen, ListScreen, MapScreen, SearchScreen, SeatPop, ShopScreen } from './Screens'
@@ -101,10 +102,41 @@ function PinnedStory() {
   )
 }
 
+function StackedStep({ step }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { amount: 0.35 })
+  const { Screen, Overlay, tab, lightStatus } = screens[step.key]
+
+  return (
+    <li className="story-step is-active">
+      <StepCopy step={step} />
+      <div className="story-phone" ref={ref} aria-hidden="true">
+        <Phone
+          tab={tab}
+          lightStatus={lightStatus}
+          overlay={<AnimatePresence>{inView && Overlay && <Overlay />}</AnimatePresence>}
+        >
+          {inView && <Screen />}
+        </Phone>
+      </div>
+    </li>
+  )
+}
+
 function SipnStory() {
+  const wide = useMediaQuery('(min-width: 900px)')
+
   return (
     <section className="story" aria-label="How Sipn works">
-      <PinnedStory />
+      {wide ? (
+        <PinnedStory />
+      ) : (
+        <ol className="wrap story-stack">
+          {storySteps.map((step) => (
+            <StackedStep key={step.key} step={step} />
+          ))}
+        </ol>
+      )}
     </section>
   )
 }

@@ -145,3 +145,12 @@
   max-width: none;
   padding-top: 0;
 }
+
+.story-stack .story-phone {
+  justify-self: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 380px) {
+  .story-stack .phone { zoom: 0.84; }
+}

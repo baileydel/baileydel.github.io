@@ -72,6 +72,12 @@ export const PeopleIcon = (p) => (
   </Icon>
 )
 
+export const ChevronLeft = (p) => (
+  <Icon {...p}>
+    <path d="m15 5-7 7 7 7" />
+  </Icon>
+)
+
 export const ArrowUpRight = (p) => (
   <Icon {...p}>
     <path d="M7 17 17 7M8 7h9v9" />

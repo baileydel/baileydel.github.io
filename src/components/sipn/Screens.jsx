@@ -1,6 +1,8 @@
-import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import {
   BookmarkIcon,
+  ChevronLeft,
   ClockIcon,
   PeopleIcon,
   SearchIcon,
@@ -11,6 +13,7 @@ import CafeArt from './CafeArt'
 import SeatBar, { seatLevel } from './SeatBar'
 
 const ease = [0.2, 0.7, 0.2, 1]
+const spring = { type: 'spring', stiffness: 320, damping: 30 }
 
 function rise(i) {
   return {
@@ -18,6 +21,17 @@ function rise(i) {
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.5, delay: 0.12 + i * 0.07, ease },
   }
+}
+
+function useTicker(count, ms) {
+  const [tick, setTick] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => setTick((n) => (n + 1) % count), ms)
+    return () => clearInterval(timer)
+  }, [count, ms])
+
+  return tick
 }
 
 function Stars({ rating, size = 11 }) {
@@ -98,5 +112,94 @@ export function HomeScreen() {
         <Stars rating={5} />
       </motion.div>
     </div>
+  )
+}
+
+export function ShopScreen() {
+  const cafe = cafes.tidewater
+
+  return (
+    <div className="scr">
+      <motion.div {...rise(0)}>
+        <ChevronLeft size={18} />
+        <h4>
+          {cafe.name} <BookmarkIcon size={15} />
+        </h4>
+        <small className="row">
+          {cafe.rating} <Stars rating={cafe.rating} /> ({cafe.reviews} reviews)
+        </small>
+      </motion.div>
+      <motion.div className="row people" {...rise(1)}>
+        <span className="avatar">M</span>
+        <span className="avatar b">J</span>
+        <span>
+          <b>Maya</b>, <b>Jon</b> &amp; <b>5 others</b> have been here
+        </span>
+      </motion.div>
+      <motion.div className="shop-photo" {...rise(2)}>
+        <CafeArt variant={cafe.art} />
+      </motion.div>
+      <motion.div {...rise(3)}>
+        <div className="shop-tabs">
+          <span className="on blue">Overview</span>
+          <span>Menu</span>
+          <span>Directions</span>
+          <span>Reviews</span>
+        </div>
+        <p className="shop-desc">Single-origin roasts, tea and pastries in a bright corner room.</p>
+        <div className="shop-contact blue">
+          <span>Website</span>
+          <span>Call</span>
+          <span>Email</span>
+          <span>Instagram</span>
+        </div>
+        <div className="shop-hours">
+          <div>
+            <strong>Hours</strong>
+            <span className="row">
+              <span className="green">Open</span> until 6 PM
+            </span>
+          </div>
+          <ChevronLeft size={16} className="blue" style={{ transform: 'rotate(180deg)' }} />
+        </div>
+      </motion.div>
+    </div>
+  )
+}
+
+const seatStates = [
+  { value: 0.16, updated: 'Updated 50 minutes ago' },
+  { value: 0.5, updated: 'Updated just now', toast: 'New report: seats opening up' },
+  { value: 0.86, updated: 'Updated just now', toast: 'New report: plenty of seats' },
+]
+
+export function SeatPop() {
+  const tick = useTicker(seatStates.length, 2600)
+  const state = seatStates[tick]
+
+  return (
+    <motion.div
+      className="seat-pop"
+      initial={{ opacity: 0, scale: 0.88, y: 24 }}
+      animate={{ opacity: 1, scale: 1, y: 0, transition: { ...spring, delay: 0.35 } }}
+      exit={{ opacity: 0, scale: 0.92, y: 12, transition: { duration: 0.2 } }}
+    >
+      <AnimatePresence>
+        {state.toast && (
+          <motion.span
+            key={tick}
+            className="seat-toast"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+          >
+            {state.toast}
+          </motion.span>
+        )}
+      </AnimatePresence>
+      <SeatLine value={state.value} />
+      <SeatBar value={state.value} />
+      <small>{state.updated}</small>
+    </motion.div>
   )
 }

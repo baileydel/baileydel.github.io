@@ -1,6 +1,6 @@
 import useGithubRepos from '../hooks/useGithubRepos'
 import { GITHUB_USER, languageColors, projects } from '../data/projects'
-import { ArrowUpRight, StarIcon } from './Icons'
+import { ArrowUpRight, GithubIcon, StarIcon } from './Icons'
 import Reveal from './Reveal'
 import './GithubSection.css'
 
@@ -44,14 +44,34 @@ function GithubSection() {
   return (
     <section className="section github" id="github">
       <div className="wrap">
-        <div className="section-head">
-          <Reveal as="h2" className="display h2">
-            The code I can show you.
-          </Reveal>
-          <Reveal as="p" className="lede">
-            Most of what I make starts as something I wanted for myself: a planner for my own
-            assignments, a bot to keep a task channel tidy, a tool to clear duplicate files out of my
-            backups. All of these are public.
+        <div className="github-head">
+          <div className="section-head">
+            <Reveal as="h2" className="display h2">
+              The code I can show you.
+            </Reveal>
+            <Reveal as="p" className="lede">
+              Most of what I make starts as something I wanted for myself: a planner for my own
+              assignments, a bot to keep a task channel tidy, a tool to clear duplicate files out of
+              my backups. All of these are public.
+            </Reveal>
+          </div>
+          <Reveal>
+            <a className="github-profile" href={`https://github.com/${GITHUB_USER}`}>
+              <img
+                src={`https://github.com/${GITHUB_USER}.png?size=120`}
+                width="48"
+                height="48"
+                alt=""
+                loading="lazy"
+              />
+              <span>
+                <strong>
+                  <GithubIcon size={16} /> {GITHUB_USER}
+                </strong>
+                <small>See everything on GitHub</small>
+              </span>
+              <ArrowUpRight />
+            </a>
           </Reveal>
         </div>
 

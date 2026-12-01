@@ -288,3 +288,91 @@ export function SearchScreen() {
     </div>
   )
 }
+
+const pins = [
+  { id: 'tidewater', x: 30, y: 36 },
+  { id: 'papercrane', x: 60, y: 29 },
+  { id: 'nightowl', x: 68, y: 53 },
+  { id: 'fernkettle', x: 20, y: 62 },
+  { id: 'slowhour', x: 50, y: 72 },
+]
+
+const streetRows = [-60, 2, 64, 126, 188, 250, 312, 374, 436, 498, 560, 622]
+const streetCols = [-80, -22, 36, 94, 152, 210, 268, 326, 384]
+
+function MapDrawing() {
+  return (
+    <svg className="map-svg" width="100%" height="100%" viewBox="0 0 282 548" preserveAspectRatio="xMidYMid slice">
+      <rect width="282" height="548" fill="#edf1ea" />
+      <g transform="rotate(-12 141 274)">
+        <rect x="20" y="180" width="86" height="70" rx="10" fill="#cfe6c6" />
+        <rect x="150" y="372" width="62" height="96" rx="10" fill="#cfe6c6" />
+        <g stroke="#fff" strokeWidth="6">
+          {streetRows.map((y) => (
+            <path key={y} d={`M-120 ${y}H420`} />
+          ))}
+          {streetCols.map((x) => (
+            <path key={x} d={`M${x} -120V700`} />
+          ))}
+        </g>
+        <path d="M-120 281H420" stroke="#fbe7a1" strokeWidth="10" />
+      </g>
+      <path
+        d="M262 -20C214 110 310 250 244 392S262 520 226 570"
+        fill="none"
+        stroke="#b6dbee"
+        strokeWidth="44"
+      />
+      <path d="M196 236 302 214" stroke="#fbe7a1" strokeWidth="10" />
+    </svg>
+  )
+}
+
+export function MapScreen() {
+  const selected = pins[useTicker(pins.length, 2400)].id
+  const cafe = cafes[selected]
+
+  return (
+    <div className="scr scr-map">
+      <MapDrawing />
+      <div className="row blue map-pill">
+        <SearchIcon size={12} /> Search this area
+      </div>
+      <i className="me" />
+      {pins.map((pin, i) => (
+        <motion.svg
+          key={pin.id}
+          viewBox="0 0 30 38"
+          className={pin.id === selected ? 'pin on' : 'pin'}
+          style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+          initial={{ y: -46, opacity: 0, scale: 0.6 }}
+          animate={{ y: 0, opacity: 1, scale: pin.id === selected ? 1.3 : 1 }}
+          transition={{ type: 'spring', stiffness: 380, damping: 16, delay: 0.2 + i * 0.09 }}
+        >
+          <path d="M15 37S2 23 2 14a13 13 0 0 1 26 0c0 9-13 23-13 23Z" />
+          <circle cx="15" cy="14" r="5" fill="#fff" />
+        </motion.svg>
+      ))}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={selected}
+          className="map-card"
+          initial={{ opacity: 0, x: 26 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -26 }}
+          transition={{ duration: 0.25, ease }}
+        >
+          <CafeArt variant={cafe.art} />
+          <div>
+            <strong>{cafe.name}</strong>
+            <small className="row">
+              <StarIcon size={10} className="gold" /> {cafe.rating} · {cafe.miles} miles
+            </small>
+            <SeatLine value={cafe.seats} />
+            <SeatBar value={cafe.seats} />
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  )
+}

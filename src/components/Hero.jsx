@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { ArrowDown, GithubIcon } from './Icons'
 import './Hero.css'
 
-const headline = ['I', 'build', 'Sipn,', 'a', 'community', 'app', 'for', 'coffee', 'shops.']
+const headline = ['I', 'build', 'sipn,', 'a', 'community', 'app', 'for', 'coffee', 'shops.']
 const ease = [0.2, 0.7, 0.2, 1]
 
 function Hero() {
@@ -18,7 +18,13 @@ function Hero() {
                   animate={{ y: 0 }}
                   transition={{ duration: 0.9, delay: 0.1 + i * 0.045, ease }}
                 >
-                  {word}
+                  {word === 'sipn,' ? (
+                    <>
+                      <span className="hero-logo">sipn</span>,
+                    </>
+                  ) : (
+                    word
+                  )}
                 </motion.span>
               </span>
             ))}

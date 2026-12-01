@@ -6,6 +6,7 @@
   --line: rgba(23, 18, 15, 0.12);
   --line-strong: rgba(23, 18, 15, 0.22);
   --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-label: 'Inria Serif', Georgia, serif;
   --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
   --nav-h: 60px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

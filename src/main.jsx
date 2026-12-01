@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom/client'
 import '@fontsource-variable/fraunces/full.css'
 import '@fontsource-variable/fraunces/full-italic.css'
 import '@fontsource-variable/instrument-sans'
+import '@fontsource/inria-serif/400.css'
 
 import App from './App.jsx'
 import './index.css'

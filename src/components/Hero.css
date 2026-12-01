@@ -21,6 +21,16 @@
 
 .hero-title .word > span { display: inline-block; }
 
+.hero-logo {
+  display: inline-block;
+  padding: 0.05em 0.2em 0.12em;
+  border-radius: 0.18em;
+  background: #47a5c7;
+  color: #fff;
+  font: 400 1em/0.9 var(--font-label);
+  letter-spacing: -0.01em;
+}
+
 .hero-visual {
   justify-self: center;
   width: min(100%, 360px);
